@@ -7,6 +7,7 @@ authors = ["Radian LLC <contact+hwttp@radian.codes>"]
 [tool.poetry.dependencies]
 python = "^3.10"
 google-cloud-vision = "^2.8.0"
+python-dotenv = "^0.20.0"
 
 [tool.poetry.dev-dependencies]
 
