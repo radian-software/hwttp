@@ -3,7 +3,9 @@
 import os
 import shlex
 import shutil
+import ssl
 import subprocess
+import tempfile
 
 import dotenv
 import flask
@@ -17,6 +19,15 @@ assert shutil.which("scanimage"), "SANE must be installed"
 google_vision_client = vision.ImageAnnotatorClient.from_service_account_file(
     "credentials.json"
 )
+
+
+def format_http_request_as_text():
+    lines = [
+        f"GET {flask.request.environ['REQUEST_URI']} {flask.request.environ['SERVER_PROTOCOL']}"
+    ]
+    for header, value in flask.request.headers.items():
+        lines.append(f"{header}: {value}")
+    return "\n".join(lines)
 
 
 def scan_page_to_image():
@@ -43,6 +54,11 @@ def read_text_from_image(image_bytes):
 
 
 app = flask.Flask(__name__)
+
+
+@app.route("/")
+def index():
+    return "<pre>" + format_http_request_as_text() + "</pre>"
 
 
 @app.route("/favicon.ico")
