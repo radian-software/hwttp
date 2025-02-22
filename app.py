@@ -5,6 +5,7 @@ import os
 import re
 import shlex
 import shutil
+import sqlite3
 import subprocess
 
 import dotenv
@@ -19,6 +20,8 @@ assert shutil.which("scanimage"), "SANE must be installed"
 google_vision_client = vision.ImageAnnotatorClient.from_service_account_file(
     "credentials.json"
 )
+
+db = sqlite3.connect("db.sqlite3")
 
 
 def format_http_request_as_text():

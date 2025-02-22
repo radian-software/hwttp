@@ -1,4 +1,5 @@
 *.pem
+*.sqlite3
 .env
 __pycache__
 credentials.json
